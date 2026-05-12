@@ -1,0 +1,22 @@
+server:
+  port: ${SERVER_PORT:8000}
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  servlet:
+    context-path: /api/v1
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:sqlite:./supplier_system_java.db}
+    driver-class-name: org.sqlite.JDBC
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    time-zone: Asia/Shanghai
+
+app:
+  jwt-secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+  init-admin-password: ${INIT_ADMIN_PASSWORD:123456}
+  upload-dir: ${UPLOAD_DIR:./uploads/rerun-requests}
